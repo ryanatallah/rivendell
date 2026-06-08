@@ -3,3 +3,32 @@
 
 # macOS
 .DS_Store
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Generated BIM artifacts ---------------------------------------------
+# Source of truth is the YAML in projects/<name>/. Everything below is
+# regenerable from it (`rivendell ifc|glb|plan ...`), so we DO NOT commit:
+#   - IFC: text but 1-5 MB/variant/iteration; regenerate on demand.
+#   - GLB: binary 3D mesh.
+#   - any other large render/binary output.
+# We DO commit (NOT ignored): layout.yaml, SVG plans, schedule CSV/MD —
+# small, diffable, reviewable. "Diffable houses."
+*.ifc
+*.glb
+*.gltf
+*.bin
+*.png
+*.jpg
+*.pdf
+# To archive a milestone IFC for architect handoff, force-add it:
+#   git add -f projects/custom-home/variants/<id>/out/model.ifc
+

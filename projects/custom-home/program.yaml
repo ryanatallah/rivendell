@@ -1,0 +1,302 @@
+# Room & Space Program — extracted from custom-home-build-spec-3.md §4.
+# Canonical names per §1C. Areas/ceilings are design-intent targets (feet / SF).
+# daylight: high | medium | low | none | optional   (DL column in the spec)
+# priority: M | S | C   (rooms are M unless the spec marks the room itself optional)
+#
+# NOTE on Upper level: the §4 room areas sum to ~1,680 SF against the §2 target of
+# ~1,500 SF (Bedroom 2's 60 SF ensuite is itemized separately so the §13 4.5-bath
+# tally reconciles). `rivendell validate` surfaces this as an area-reconcile warning
+# — a real open item to resolve with the architect, not a transcription error.
+rooms:
+  # ---------------- Basement (Lower level) ----------------
+  - name: "Media room / home theater"
+    level: Basement
+    type: living
+    target_sf: 350
+    clear_height_ft: 9.0
+    daylight: low
+    priority: M
+    notes: "Acoustically isolated (STC >= 60); fixed projector + screen or wall display; tiered seating optional (C)."
+    source: "§4 Basement"
+
+  - name: "Gym / workout"
+    level: Basement
+    type: other
+    target_sf: 320
+    clear_height_ft: 9.0
+    daylight: high
+    priority: M
+    adjacencies: ["walkout"]
+    notes: "Place on the walkout/light-well face for copious natural light; rubber-over-hydronic floor; mirror wall."
+    source: "§4 Basement"
+
+  - name: "Safe room / shelter suite"
+    level: Basement
+    type: shelter
+    target_sf: 180
+    clear_height_ft: 9.0
+    daylight: "none"
+    priority: M
+    adjacencies: ["Mechanical room"]
+    notes: >-
+      Week-capable hardened shelter for 3 people + 2 cats (~7 days). Reinforced-concrete box in
+      the most-buried interior corner; forced-entry/ballistic door; NBC air filtration + overpressure;
+      bunks (3-4 berths); plumbed WC alcove; stored water + supplies; cat area/litter. Dual-use as
+      wine/storage/den in normal times. Full spec §16.
+    source: "§4 Basement / §16"
+
+  - name: "Mechanical room"
+    level: Basement
+    type: mechanical
+    target_sf: 280
+    clear_height_ft: 9.5
+    daylight: "none"
+    priority: M
+    notes: "Isolated + acoustically treated (STC >= 55); water-treatment train, HRV/ERV, HPWH(s) + buffer tank, radiant manifolds, electrical subpanel, network rack (§§9-14). Floor drain + service clearances."
+    source: "§4 Basement / §10"
+
+  - name: "Basement full bath"
+    level: Basement
+    type: bath
+    target_sf: 70
+    clear_height_ft: 9.0
+    daylight: optional
+    priority: M
+    notes: "Serves gym/media/guests; curbless shower."
+    source: "§4 Basement"
+
+  - name: "Basement storage / circulation / stairs / elevator"
+    level: Basement
+    type: circulation
+    target_sf: 250
+    area_is_approx: true
+    daylight: "none"
+    priority: M
+    notes: "Wine storage (C) folded into the shelter suite's dual-use day-to-day function."
+    source: "§4 Basement"
+
+  # ---------------- Main level (public & entertaining) ----------------
+  - name: "Foyer / two-story entry"
+    level: Main
+    type: circulation
+    target_sf: 120
+    clear_height_note: "open to ~20' (two-story foyer)"
+    daylight: high
+    priority: M
+    adjacencies: ["Great room / living"]
+    notes: "Spiral feature stair + adjacent code stair; sightline to great room."
+    source: "§4 Main"
+
+  - name: "Great room / living"
+    level: Main
+    type: living
+    target_sf: 420
+    clear_height_note: "vaulted"
+    daylight: high
+    priority: M
+    adjacencies: ["loggia", "Kitchen", "Dining area"]
+    notes: "French doors to loggia; honey-toned vaulted beams; fireplace (gas/electric)."
+    source: "§4 Main"
+
+  - name: "Kitchen"
+    level: Main
+    type: kitchen
+    target_sf: 260
+    clear_height_ft: 10.0
+    daylight: high
+    priority: M
+    adjacencies: ["Dining area", "Breakfast nook", "Walk-in pantry", "Mudroom / drop zone"]
+    notes: "Open to dining + breakfast nook; L-shape + large island; clear adjacency to pantry and (via mudroom) garage approach. See §12."
+    source: "§4 Main / §12"
+
+  - name: "Walk-in pantry"
+    level: Main
+    type: storage
+    target_sf: 70
+    clear_height_ft: 10.0
+    daylight: optional
+    priority: M
+    adjacencies: ["Kitchen"]
+    notes: "Off kitchen; formaldehyde-free cabinetry; counter + storage."
+    source: "§4 Main"
+
+  - name: "Dining area"
+    level: Main
+    type: dining
+    target_sf: 200
+    clear_height_ft: 10.0
+    daylight: high
+    priority: M
+    adjacencies: ["Kitchen", "Great room / living"]
+    notes: "Open to kitchen/great room (semi-formal); seats 8-10."
+    source: "§4 Main"
+
+  - name: "Breakfast nook"
+    level: Main
+    type: dining
+    target_sf: 90
+    clear_height_ft: 10.0
+    daylight: high
+    priority: M
+    adjacencies: ["Kitchen"]
+    notes: "Garden-facing bay-window banquette."
+    source: "§4 Main"
+
+  - name: "Office #1"
+    level: Main
+    type: office
+    target_sf: 150
+    clear_height_ft: 10.0
+    daylight: high
+    priority: M
+    adjacencies: ["Powder room"]
+    notes: "Quiet/acoustic separation; convertible to main-floor bedroom (aging-in-place); near powder room."
+    source: "§4 Main"
+
+  - name: "Powder room"
+    level: Main
+    type: bath
+    target_sf: 25
+    clear_height_ft: 10.0
+    daylight: optional
+    priority: M
+    notes: "Guest half-bath."
+    source: "§4 Main"
+
+  - name: "Mudroom / drop zone"
+    level: Main
+    type: utility
+    target_sf: 90
+    clear_height_ft: 10.0
+    daylight: optional
+    priority: M
+    adjacencies: ["garage", "breezeway"]
+    notes: "Healthy-home buffer at the breezeway/garage approach; shoe storage, bench, cubbies."
+    source: "§4 Main"
+
+  - name: "Main circulation / stairs / elevator"
+    level: Main
+    type: circulation
+    target_sf: 325
+    area_is_approx: true
+    daylight: "none"
+    priority: M
+    source: "§4 Main"
+
+  # ---------------- Upper level (private & work) ----------------
+  - name: "Primary bedroom"
+    level: Upper
+    type: sleeping
+    target_sf: 300
+    clear_height_ft: 9.0
+    clear_height_note: "9'-0\"+ (vaulted moments)"
+    daylight: high
+    exposures: 2
+    priority: M
+    notes: "The Wick flip-down TV; quiet zone away from mechanical."
+    source: "§4 Upper"
+
+  - name: "Primary ensuite"
+    level: Upper
+    type: bath
+    target_sf: 140
+    clear_height_ft: 9.0
+    daylight: high
+    priority: M
+    adjacencies: ["Primary bedroom"]
+    notes: "Double vanity, soaking tub, curbless rain shower, heated stone floor."
+    source: "§4 Upper"
+
+  - name: "Primary walk-in closet"
+    level: Upper
+    type: storage
+    target_sf: 120
+    clear_height_ft: 9.0
+    daylight: optional
+    priority: M
+    adjacencies: ["Primary bedroom"]
+    source: "§4 Upper"
+
+  - name: "Bedroom 2"
+    level: Upper
+    type: sleeping
+    target_sf: 180
+    clear_height_ft: 9.0
+    daylight: high
+    priority: M
+    adjacencies: ["Bedroom 2 ensuite"]
+    notes: "Ensuite full bath (60 SF)."
+    source: "§4 Upper"
+
+  - name: "Bedroom 2 ensuite"
+    level: Upper
+    type: bath
+    target_sf: 60
+    clear_height_ft: 9.0
+    daylight: optional
+    priority: M
+    adjacencies: ["Bedroom 2"]
+    notes: "Full ensuite for Bedroom 2 — itemized from the §4 Bedroom 2 note; counted in the §13 4.5-bath tally."
+    source: "§4 Upper / §13"
+
+  - name: "Bedroom 3"
+    level: Upper
+    type: sleeping
+    target_sf: 170
+    clear_height_ft: 9.0
+    daylight: high
+    priority: M
+    adjacencies: ["Jack-and-jill bath", "Bedroom 4 / flex"]
+    notes: "Shares jack-and-jill bath with Bedroom 4."
+    source: "§4 Upper"
+
+  - name: "Bedroom 4 / flex"
+    level: Upper
+    type: sleeping
+    target_sf: 160
+    clear_height_ft: 9.0
+    daylight: high
+    priority: M
+    adjacencies: ["Jack-and-jill bath", "Bedroom 3"]
+    notes: "Shares jack-and-jill bath with Bedroom 3."
+    source: "§4 Upper"
+
+  - name: "Jack-and-jill bath"
+    level: Upper
+    type: bath
+    target_sf: 90
+    clear_height_ft: 9.0
+    daylight: optional
+    priority: M
+    adjacencies: ["Bedroom 3", "Bedroom 4 / flex"]
+    notes: "Serves bedrooms 3 & 4; double vanity."
+    source: "§4 Upper"
+
+  - name: "Office #2"
+    level: Upper
+    type: office
+    target_sf: 130
+    clear_height_ft: 9.0
+    daylight: high
+    priority: M
+    notes: "Near bedrooms; can be a loft/study."
+    source: "§4 Upper"
+
+  - name: "Laundry room"
+    level: Upper
+    type: utility
+    target_sf: 80
+    clear_height_ft: 9.0
+    daylight: optional
+    priority: M
+    notes: "Near bedrooms (where laundry is generated); sink + folding counter."
+    source: "§4 Upper"
+
+  - name: "Upper linen / circulation / stairs / elevator"
+    level: Upper
+    type: circulation
+    target_sf: 250
+    area_is_approx: true
+    daylight: "none"
+    priority: M
+    source: "§4 Upper"

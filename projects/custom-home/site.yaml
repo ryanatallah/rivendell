@@ -1,0 +1,40 @@
+# Site, Location & Regulatory — extracted from custom-home-build-spec-3.md §3
+# (and §1B location). Palo Alto, CA.
+location: "Palo Alto, CA area"
+jurisdiction: "City of Palo Alto"
+zoning: "R-1 (single-family residential) — verify height/stories, FAR, lot coverage, daylight plane, setbacks"
+climate_zone: "CA Climate Zone 4"
+iecc_zone: "3C"
+seismic_design_category: "High (licensed structural engineer + engineered foundation required)"
+water_source: "Municipal (SFPUC) — soft, high quality; no softener specified (confirm)"
+
+codes:
+  - "California Residential Code / California Building Code (CRC/CBC) — state adopted code year in model metadata"
+  - "Title 24 Part 6 (energy)"
+  - "CALGreen"
+  - "Palo Alto Municipal Code + all-electric reach code"
+  - "CRC R313 — automatic residential fire sprinklers (NFPA 13D), separate non-potable system"
+  - "CBC Chapter 7A ignition-resistant construction (if parcel is in a WUI / Fire Hazard Severity Zone)"
+  - "NFPA 855 — battery energy storage siting/clearances (Powerwall)"
+  - "BAAQMD + Palo Alto — new wood-burning fireplaces prohibited (gas/electric only)"
+
+site_criteria:
+  - "Lot with mature trees"
+  - "Spacious backyard"
+  - "Backyard with sun for a vegetable garden"
+  - "Walkable neighborhood; coffee shops within ~1 mile"
+
+regulatory_notes:
+  - "Seismic: high SDC — anchored stone/brick veneer; seismic bracing of masonry fireplace/chimney, water heaters, Powerwall, heavy MEP; flexible utility connectors."
+  - "Geotechnical: Bay Area expansive clay common — require geotech report. Basement waterproofing, perimeter drainage, high-water-table check are critical."
+  - "Solar mandate: Title 24 requires PV on new homes (satisfied by §11)."
+  - "Fire sprinklers (NFPA 13D) are separate/non-potable; PEX/CPVC permitted — does not violate §14 potable-pipe exclusions. State explicitly in contractor docs."
+  - "Wildfire/WUI: if in FHSZ, Chapter 7A applies — affects cedar-shingle siding (FRT cedar or fiber-cement), ember-resistant vents, Class A roof, multi-pane/tempered glazing, noncombustible eaves/decking."
+  - "Stormwater/C.3 + MWELO landscape water budget; drought-tolerant planting; consider rainwater capture / greywater for the vegetable garden."
+  - "Radon: install passive sub-slab depressurization (fan-ready) under the basement slab; target < 2.0 pCi/L."
+
+open_questions:
+  - "Exact lot, slope (drives basement walkout vs. light wells), FHSZ/wildfire status, FAR/lot-coverage numbers, orientation — pending lot selection. Provide geotech + survey."
+  - "Powerwall siting: pad vs. enclosure, distance from house, conduit routing (§11)."
+  - "Safe-room air intake: exterior penetration location, blast-valve placement, routing — coordinate with massing/grading once lot is chosen (§16/§19)."
+  - "Fireplace fuel: gas vs. electric for indoor + outdoor under the all-electric reach code (§3/§6)."
