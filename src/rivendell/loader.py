@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
 
-from .schema import Constraints, Levels, Materials, Program, Site
+from .schema import FILE_MODELS, Constraints, Levels, Materials, Program, Site
 
 
 class ProjectLoadError(Exception):
@@ -82,13 +82,11 @@ class Project:
 
 
 def load_project(path: Path) -> Project:
-    """Load and schema-validate every YAML file for the project at `path`."""
-    return Project(
-        name=path.name,
-        path=path,
-        levels=_parse(Levels, path / "levels.yaml"),
-        site=_parse(Site, path / "site.yaml"),
-        constraints=_parse(Constraints, path / "constraints.yaml"),
-        materials=_parse(Materials, path / "materials.yaml"),
-        program=_parse(Program, path / "program.yaml"),
-    )
+    """Load and schema-validate every YAML file for the project at `path`.
+
+    The filename→model mapping is `schema.FILE_MODELS` (the single source of
+    truth), so the loader and the JSON-Schema emitter can never desync. Its keys
+    are exactly the `Project` field names.
+    """
+    parsed = {name: _parse(model, path / f"{name}.yaml") for name, model in FILE_MODELS.items()}
+    return Project(name=path.name, path=path, **parsed)

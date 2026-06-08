@@ -64,6 +64,13 @@ class RoomType(StrEnum):
     other = "other"
 
 
+class BathKind(StrEnum):
+    """Full vs. half (powder) bath — drives the §13 tally. Set on every type=bath room."""
+
+    full = "full"
+    half = "half"
+
+
 # --- Levels (§2) --------------------------------------------------------------
 
 
@@ -200,6 +207,10 @@ class Room(Strict):
     name: str = Field(description="Canonical name per §1C glossary.")
     level: str = Field(description="Must match a Level.name.")
     type: RoomType
+    bath_kind: BathKind | None = Field(
+        default=None,
+        description="full | half — required when type=bath; drives the §13 bath tally.",
+    )
     qty: int = Field(default=1, ge=1)
     target_sf: float | None = Field(default=None, ge=0)
     area_is_approx: bool = Field(
@@ -220,6 +231,14 @@ class Room(Strict):
     )
     notes: str | None = None
     source: str | None = Field(default=None, description="Spec provenance, e.g. '§4 Basement'.")
+
+    @model_validator(mode="after")
+    def _bath_kind_consistency(self) -> Room:
+        if self.type is RoomType.bath and self.bath_kind is None:
+            raise ValueError(f"room '{self.name}' is type=bath and must set bath_kind (full|half)")
+        if self.type is not RoomType.bath and self.bath_kind is not None:
+            raise ValueError(f"room '{self.name}' sets bath_kind but type is not bath")
+        return self
 
 
 class Program(Strict):
@@ -242,21 +261,17 @@ class Program(Strict):
 
     @property
     def bedroom_count(self) -> int:
-        return sum(
-            r.qty for r in self.rooms if r.type is RoomType.sleeping and "bedroom" in r.name.lower()
-        )
+        # A bedroom is any sleeping-type room — derived from the structured type,
+        # not a name substring (so 'Primary suite' / 'Nursery' count correctly).
+        return sum(r.qty for r in self.rooms if r.type is RoomType.sleeping)
 
     @property
     def full_bath_count(self) -> int:
-        return sum(
-            r.qty for r in self.rooms if r.type is RoomType.bath and "powder" not in r.name.lower()
-        )
+        return sum(r.qty for r in self.rooms if r.bath_kind is BathKind.full)
 
     @property
     def half_bath_count(self) -> int:
-        return sum(
-            r.qty for r in self.rooms if r.type is RoomType.bath and "powder" in r.name.lower()
-        )
+        return sum(r.qty for r in self.rooms if r.bath_kind is BathKind.half)
 
     def names(self) -> list[str]:
         return [r.name for r in self.rooms]

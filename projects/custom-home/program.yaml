@@ -58,6 +58,7 @@ rooms:
   - name: "Basement full bath"
     level: Basement
     type: bath
+    bath_kind: full
     target_sf: 70
     clear_height_ft: 9.0
     daylight: optional
@@ -156,6 +157,7 @@ rooms:
   - name: "Powder room"
     level: Main
     type: bath
+    bath_kind: half
     target_sf: 25
     clear_height_ft: 10.0
     daylight: optional
@@ -199,6 +201,7 @@ rooms:
   - name: "Primary ensuite"
     level: Upper
     type: bath
+    bath_kind: full
     target_sf: 140
     clear_height_ft: 9.0
     daylight: high
@@ -231,6 +234,7 @@ rooms:
   - name: "Bedroom 2 ensuite"
     level: Upper
     type: bath
+    bath_kind: full
     target_sf: 60
     clear_height_ft: 9.0
     daylight: optional
@@ -264,6 +268,7 @@ rooms:
   - name: "Jack-and-jill bath"
     level: Upper
     type: bath
+    bath_kind: full
     target_sf: 90
     clear_height_ft: 9.0
     daylight: optional

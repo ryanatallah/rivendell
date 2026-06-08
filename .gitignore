@@ -22,13 +22,17 @@ dist/
 #   - any other large render/binary output.
 # We DO commit (NOT ignored): layout.yaml, SVG plans, schedule CSV/MD —
 # small, diffable, reviewable. "Diffable houses."
+# IFC / 3D meshes are always compile targets — ignore anywhere:
 *.ifc
 *.glb
 *.gltf
-*.bin
-*.png
-*.jpg
-*.pdf
+# Renders / exports live only under a variant's out/ — scope these so committed
+# source assets elsewhere (design diagrams, architect PDFs) are NOT ignored:
+**/out/*.png
+**/out/*.jpg
+**/out/*.jpeg
+**/out/*.pdf
+**/out/*.bin
 # To archive a milestone IFC for architect handoff, force-add it:
 #   git add -f projects/custom-home/variants/<id>/out/model.ifc
 

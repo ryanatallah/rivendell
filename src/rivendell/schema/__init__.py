@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 from .models import (
+    BathKind,
     Constraints,
     Daylight,
     FlooringAssignment,
@@ -30,6 +31,7 @@ from .models import (
 )
 
 __all__ = [
+    "BathKind",
     "Constraints",
     "Daylight",
     "FlooringAssignment",
@@ -47,8 +49,9 @@ __all__ = [
     "emit_json_schemas",
 ]
 
-# Canonical mapping: project YAML filename -> model. Single source of truth used
-# by the loader, the validator, and the JSON-Schema emitter.
+# Canonical mapping: project YAML filename -> model. Single source of truth for
+# `load_project` (and thus validation) and the JSON-Schema emitter — add a spec
+# file here and both pick it up.
 FILE_MODELS: dict[str, type] = {
     "levels": Levels,
     "site": Site,

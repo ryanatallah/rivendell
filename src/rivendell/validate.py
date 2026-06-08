@@ -16,6 +16,7 @@ drift is expected this early). This is the "test suite" for a house.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -84,11 +85,14 @@ class ValidationReport:
             console.print(f"{icons.get(f.severity, '?')} [dim]{f.check}[/] — {f.message}")
         console.print()
         if self.ok and not self.warnings:
-            console.print("[bold green]PASS[/] — program is buildable; no issues.")
+            console.print(
+                "[bold green]PASS[/] — program-level checks clean "
+                "(schema, counts, area reconciliation)."
+            )
         elif self.ok:
             console.print(
                 f"[bold yellow]PASS with {len(self.warnings)} warning(s)[/] — "
-                "no errors; review drift above."
+                "program-level checks clean; review drift above."
             )
         else:
             console.print(
@@ -111,20 +115,29 @@ def _check_levels(report: ValidationReport, proj: Project) -> None:
         )
 
 
+def _drift_finding(check: str, label: str, value: float, target: float | None) -> Finding:
+    """One area-vs-target comparison. Distinguishes an unspecified target (None)
+    from an explicit 0 target (which can't be a denominator) — `if not target`
+    would silently conflate the two."""
+    summary = f"{label} Σ {value:,.0f} SF vs target"
+    if target is None:
+        return Finding("warn", check, f"{label}: no area target to check against")
+    if target == 0:
+        return Finding("ok" if value == 0 else "warn", check, f"{summary} 0 SF")
+    drift = (value - target) / target
+    sev = "warn" if abs(drift) > AREA_TOLERANCE else "ok"
+    return Finding(sev, check, f"{summary} {target:,.0f} SF ({drift:+.1%})")
+
+
 def _check_areas(report: ValidationReport, proj: Project) -> None:
     for lvl in proj.levels.levels:
-        target = lvl.conditioned_area_target_sf
         rooms_sum = proj.program.level_target_sf(lvl.name)
-        if not target:
-            report.add(
-                "warn", "area-reconcile", f"{lvl.name}: no level area target to check against"
-            )
-            continue
-        drift = (rooms_sum - target) / target
-        msg = f"{lvl.name}: rooms Σ {rooms_sum:,.0f} SF vs target {target:,.0f} SF ({drift:+.0%})"
-        report.add("warn" if abs(drift) > AREA_TOLERANCE else "ok", "area-reconcile", msg)
+        f = _drift_finding(
+            "area-reconcile", f"{lvl.name}: rooms", rooms_sum, lvl.conditioned_area_target_sf
+        )
+        report.findings.append(f)
 
-    # Whole-house GFA against the constraints envelope.
+    # Whole-house GFA against the constraints envelope (a hard range) + soft target.
     total = proj.program.total_target_sf
     c = proj.constraints
     if c.gfa_range_sf:
@@ -135,13 +148,9 @@ def _check_areas(report: ValidationReport, proj: Project) -> None:
             "gfa-envelope",
             f"total program Σ {total:,.0f} SF vs envelope {lo:,.0f}–{hi:,.0f} SF",
         )
-    if c.conditioned_gfa_target_sf:
-        drift = (total - c.conditioned_gfa_target_sf) / c.conditioned_gfa_target_sf
-        report.add(
-            "warn" if abs(drift) > AREA_TOLERANCE else "ok",
-            "gfa-target",
-            f"total program Σ {total:,.0f} SF vs target {c.conditioned_gfa_target_sf:,.0f} SF "
-            f"({drift:+.0%})",
+    if c.conditioned_gfa_target_sf is not None:
+        report.findings.append(
+            _drift_finding("gfa-target", "total program", total, c.conditioned_gfa_target_sf)
         )
 
 
@@ -165,7 +174,7 @@ def _check_counts(report: ValidationReport, proj: Project) -> None:
 
 def _check_names(report: ValidationReport, proj: Project) -> None:
     names = proj.program.names()
-    dupes = sorted({n for n in names if names.count(n) > 1})
+    dupes = sorted(n for n, c in Counter(names).items() if c > 1)
     if dupes:
         report.add("error", "name-uniqueness", f"duplicate room names: {dupes}")
     else:

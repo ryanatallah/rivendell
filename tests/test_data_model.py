@@ -42,6 +42,17 @@ def test_strict_schema_rejects_unknown_keys():
         Room.model_validate({"name": "x", "level": "Main", "type": "office", "bogus_field": 1})
 
 
+def test_bath_room_requires_bath_kind():
+    # A type=bath room with no bath_kind is invalid (would silently miscount otherwise).
+    with pytest.raises(ValidationError):
+        Room.model_validate({"name": "x", "level": "Main", "type": "bath"})
+
+
+def test_non_bath_room_rejects_bath_kind():
+    with pytest.raises(ValidationError):
+        Room.model_validate({"name": "x", "level": "Main", "type": "office", "bath_kind": "full"})
+
+
 def test_units_conversion():
     assert feet_to_meters(10) == pytest.approx(3.048)
     assert FEET_TO_METERS == pytest.approx(0.3048)
@@ -53,3 +64,10 @@ def test_json_schema_emission(tmp_path):
     for p in written:
         doc = json.loads(p.read_text())
         assert "properties" in doc or "$defs" in doc
+
+    # The Program schema must actually describe the Room shape, not just be a
+    # non-empty doc — guards against emitting the wrong/stub model.
+    program = next(p for p in written if p.name == "program.schema.json")
+    program_text = program.read_text()
+    assert "rooms" in program_text
+    assert "bath_kind" in program_text
