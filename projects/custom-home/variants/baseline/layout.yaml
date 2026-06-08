@@ -1,0 +1,111 @@
+# Baseline layout — first hand-authored placement of the custom-home program.
+# Coordinates in FEET; origin bottom-left, +x = east(right), +y = north(up).
+# Rooms are sized by row-packing (width = target_area / row_depth) so placed
+# areas match the §4 program targets. Living spaces face north (garden); entry
+# faces south (street). Validate with: `rivendell plan custom-home baseline`.
+project: custom-home
+variant: baseline
+units: feet
+north_deg: 0.0
+
+levels:
+  # ============================ BASEMENT (50 x 30) ============================
+  - level: Basement
+    envelope:
+      - { x: 0, y: 0, w: 50, h: 30 }
+    rooms:
+      # South face (y=0) is the walkout / light-well side -> Gym + Media get it.
+      - name: "Gym / workout"
+        boxes: [{ x: 0, y: 0, w: 20, h: 16 }]            # 320
+      - name: "Media room / home theater"
+        boxes: [{ x: 20, y: 0, w: 22, h: 16 }]           # 352
+      - name: "Mechanical room"
+        boxes: [{ x: 0, y: 16, w: 20, h: 14 }]           # 280
+      - name: "Safe room / shelter suite"
+        boxes: [{ x: 20, y: 16, w: 13, h: 14 }]          # 182 (most-buried interior corner)
+      - name: "Basement full bath"
+        boxes: [{ x: 33, y: 16, w: 5, h: 14 }]           # 70
+      - name: "Basement storage / circulation / stairs / elevator"
+        boxes:
+          - { x: 38, y: 16, w: 12, h: 14 }               # 168
+          - { x: 42, y: 0, w: 8, h: 16 }                 # 128  -> L-shape = 296
+    features:
+      - kind: stair
+        boxes: [{ x: 40, y: 18, w: 8, h: 10 }]
+        label: "stair + elev"
+
+  # ============================== MAIN (51 x 36) =============================
+  - level: Main
+    envelope:
+      - { x: 0, y: 0, w: 51, h: 36 }
+    rooms:
+      # North band (garden side): great room + breakfast nook.
+      - name: "Great room / living"
+        boxes: [{ x: 0, y: 26, w: 42, h: 10 }]           # 420
+      - name: "Breakfast nook"
+        boxes: [{ x: 42, y: 26, w: 9, h: 10 }]           # 90 (garden-facing bay)
+      # Middle band: kitchen + pantry + dining.
+      - name: "Kitchen"
+        boxes: [{ x: 0, y: 16, w: 26, h: 10 }]           # 260
+      - name: "Walk-in pantry"
+        boxes: [{ x: 26, y: 16, w: 7, h: 10 }]           # 70
+      - name: "Dining area"
+        boxes: [{ x: 33, y: 16, w: 18, h: 10 }]          # 180
+      # South band (entry/street side): foyer, office, powder, mudroom.
+      - name: "Mudroom / drop zone"
+        boxes: [{ x: 0, y: 0, w: 9, h: 10 }]             # 90 (toward detached garage / breezeway)
+      - name: "Foyer / two-story entry"
+        boxes: [{ x: 9, y: 0, w: 10, h: 12 }]            # 120
+      - name: "Powder room"
+        boxes: [{ x: 19, y: 0, w: 5, h: 5 }]             # 25
+      - name: "Office #1"
+        boxes: [{ x: 37, y: 0, w: 10, h: 15 }]           # 150 (quiet SE corner, near powder)
+      - name: "Main circulation / stairs / elevator"
+        boxes:
+          - { x: 0, y: 12, w: 37, h: 4 }                 # 148 corridor
+          - { x: 24, y: 0, w: 11, h: 12 }                # 132 central hall / stair
+          - { x: 47, y: 0, w: 4, h: 16 }                 # 64  -> total 344
+    openings:
+      - { kind: french_door, at: [21, 36], width_ft: 12, orientation: h, label: "to loggia" }
+      - { kind: door, at: [14, 0], width_ft: 3.3, orientation: h, label: "entry" }
+      - { kind: window, at: [0, 31], width_ft: 8, orientation: v }
+      - { kind: window, at: [46, 36], width_ft: 6, orientation: h }
+    features:
+      - kind: stair
+        boxes: [{ x: 26, y: 2, w: 8, h: 9 }]
+        label: "stair + elev"
+
+  # ============================== UPPER (50 x 36) ============================
+  - level: Upper
+    envelope:
+      - { x: 0, y: 0, w: 50, h: 36 }
+    rooms:
+      # North band: primary suite (bedroom + ensuite), quiet, two exposures.
+      - name: "Primary bedroom"
+        boxes: [{ x: 0, y: 26, w: 30, h: 10 }]           # 300
+      - name: "Primary ensuite"
+        boxes: [{ x: 30, y: 26, w: 14, h: 10 }]          # 140
+      # Middle band: closet, bedroom 2 + ensuite, office.
+      - name: "Bedroom 2"
+        boxes: [{ x: 0, y: 16, w: 18, h: 10 }]           # 180
+      - name: "Bedroom 2 ensuite"
+        boxes: [{ x: 18, y: 16, w: 6, h: 10 }]           # 60
+      - name: "Primary walk-in closet"
+        boxes: [{ x: 24, y: 16, w: 12, h: 10 }]          # 120
+      - name: "Office #2"
+        boxes: [{ x: 36, y: 16, w: 13, h: 10 }]          # 130
+      # Bedroom row.
+      - name: "Bedroom 3"
+        boxes: [{ x: 0, y: 6, w: 17, h: 10 }]            # 170
+      - name: "Bedroom 4 / flex"
+        boxes: [{ x: 17, y: 6, w: 16, h: 10 }]           # 160
+      - name: "Jack-and-jill bath"
+        boxes: [{ x: 33, y: 6, w: 9, h: 10 }]            # 90 (serves bedrooms 3 & 4)
+      - name: "Laundry room"
+        boxes: [{ x: 42, y: 6, w: 8, h: 10 }]            # 80
+      - name: "Upper linen / circulation / stairs / elevator"
+        boxes: [{ x: 0, y: 0, w: 50, h: 5 }]             # 250 corridor
+    features:
+      - kind: stair
+        boxes: [{ x: 21, y: 0, w: 9, h: 5 }]
+        label: "stair + elev"
