@@ -1,0 +1,70 @@
+# Materials, Finishes & Palette — extracted from custom-home-build-spec-3.md §15
+# (with healthy-home flags from §9 and wall-assembly targets from §17).
+healthy_rules:
+  - "Non-toxic finishing materials throughout"
+  - "VOC-free paint"
+  - "Formaldehyde-free cabinetry and wood products (no added urea-formaldehyde)"
+  - "Non-toxic insulation — mineral wool or cellulose"
+  - "PFAS-free, non-toxic wool carpeting"
+  - "Solid white oak hardwood flooring"
+  - "Crown molding; picture-frame wainscoting"
+
+palette:
+  - "Cedar shingle / shingle-style siding (semi-transparent warm honey stain)"
+  - "Painted white exterior trim, beams, columns, pergolas"
+  - "Reclaimed / old-look brick fireplace + accents"
+  - "Natural stone / limestone flooring; bluestone patio"
+  - "Honey-toned white oak millwork (not gray-washed or modern)"
+  - "Linen / woven Roman shades"
+  - "Brass / bronze / blackened-bronze hardware"
+  - "Lantern sconces + pendant lighting"
+
+# §15 room-by-room flooring (ASSUMED — confirm).
+flooring:
+  - area: "Bathrooms"
+    floor: "Heated stone (hydronic)"
+  - area: "Entry / foyer / mudroom"
+    floor: "Natural stone or limestone"
+  - area: "Kitchen / pantry / dining / great room / breakfast nook"
+    floor: "Solid white oak"
+  - area: "Bedrooms / offices"
+    floor: "White oak, with PFAS-free wool area rugs (or wool carpet in bedrooms)"
+  - area: "Gym (basement)"
+    floor: "Rubber/cork over hydronic"
+  - area: "Media room"
+    floor: "Wool carpet (acoustic)"
+
+# Starter wall assemblies for the IFC builder (Phase 3). Derived from §6 (cladding),
+# §9 (healthy), §17 (R-values, acoustic STC). Refine with the architect.
+wall_types:
+  - name: "Exterior wall"
+    thickness_in: 8.0
+    assembly: "2x6 framing + mineral-wool cavity insulation; cedar-shingle (or FRT/fiber-cement in WUI) over brick accents; R-23+"
+    acoustic_stc: null
+    healthy_flags: ["mineral-wool insulation", "low-VOC", "formaldehyde-free sheathing where possible"]
+  - name: "Interior partition"
+    thickness_in: 5.0
+    assembly: "2x4 framing + gypsum board, VOC-free paint"
+    acoustic_stc: null
+    healthy_flags: ["VOC-free paint"]
+  - name: "Bedroom party wall"
+    thickness_in: 6.0
+    assembly: "Staggered/insulated assembly to STC ≥ 50 (§17)"
+    acoustic_stc: 50
+    healthy_flags: ["mineral-wool insulation"]
+  - name: "Media room wall"
+    thickness_in: 8.0
+    assembly: "Acoustically isolated assembly to STC ≥ 60 (§17)"
+    acoustic_stc: 60
+    healthy_flags: []
+  - name: "Mechanical room wall"
+    thickness_in: 8.0
+    assembly: "Acoustically treated/isolated to STC ≥ 55 (§17); keeps equipment noise + EMF from living areas"
+    acoustic_stc: 55
+    healthy_flags: ["EMF isolation"]
+  - name: "Safe-room wall"
+    thickness_in: 12.0
+    assembly: "Reinforced concrete (or grout-filled reinforced CMU) box, coordinated with seismic foundation (§16)"
+    fire_rating: "High (hardened shelter)"
+    acoustic_stc: null
+    healthy_flags: []

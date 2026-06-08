@@ -1,0 +1,36 @@
+# Envelope constraints + numeric performance targets.
+# Extracted from custom-home-build-spec-3.md §2 (area strategy), §3 (R-1 zoning),
+# and §17 (performance targets). null = pending lot selection / owner confirmation.
+max_height_ft: 30            # Palo Alto R-1 typical ~30 ft — VERIFY against daylight plane
+stories_above_grade: 2       # Main + Upper (basement excluded from FAR where it qualifies)
+basement_levels: 1
+conditioned_gfa_target_sf: 4500     # ASSUMED, within the 4,000-5,000 envelope
+gfa_range_sf: [4000, 5000]
+above_grade_area_target_sf: 3250    # Main + Upper ≈ 3,250 SF — reconcile to FAR + lot coverage
+far_max: null                # pending lot selection
+lot_coverage_max_pct: null   # pending lot selection
+daylight_plane: "Palo Alto R-1 daylight-plane envelope — verify total height/form against it"
+setbacks: "Per R-1 — pending lot selection"
+
+excludes_from_gfa:
+  - "Detached garage"
+  - "Open-to-below / vaulted volume (e.g. two-story foyer)"
+  - "Basement (excluded from FAR where it qualifies)"
+
+# §17 — turn goals into numbers.
+performance:
+  airtightness: "≤ 2.0 ACH50 (tight; ERV mandatory)"
+  insulation: "Walls R-23+ (2x6 + mineral wool), roof R-49, basement walls/slab per Title 24 CZ4"
+  windows: "U-factor ≤ 0.30, SHGC ~0.25 (Title 24); low-E, laminated; divided-light"
+  indoor_humidity: "40-55% RH year-round"
+  ventilation: "ERV continuous per ASHRAE 62.2 / Title 24 (size to bedrooms + floor area)"
+  radon: "Design < 2.0 pCi/L (passive sub-slab, fan-ready)"
+  emf_bedrooms: "Target low single-digit mG; demand/kill switch on bedroom circuits; panels/rack out of sleeping walls"
+  acoustics: "Bedroom walls STC ≥ 50; media room ≥ 60; mechanical room ≥ 55; cast-iron DWV for quiet drains"
+  lighting: "IEEE 1789 low-risk across full dimming range; CRI ≥ 90; tunable 2200-4000K"
+  energy: "Title 24 compliant + net-zero-ready (PV + storage); target HERS index (confirm)"
+  water: "All wetted parts NSF 61, lead-free"
+
+notes:
+  - "SF accounting: 4,000-5,000 target = conditioned floor area, excluding detached garage and open-to-below/vaulted volume."
+  - "Basement + 2-above-grade scheme chosen specifically to fit R-1 height/FAR/coverage/daylight-plane."

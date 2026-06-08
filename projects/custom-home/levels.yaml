@@ -1,0 +1,31 @@
+# Levels — extracted from custom-home-build-spec-3.md §2 (Massing, Levels & Area Strategy).
+# Heights in feet. Elevation datum: Main finished floor = 0.0 ft; basement and
+# upper elevations derived by stacking floor-to-floor heights.
+datum: "Main finished floor = 0.0 ft"
+levels:
+  - name: Basement
+    role: "Finished living floor + MEP + safe room"
+    floor_to_floor_ft: 9.5
+    clear_ceiling_ft: 9.0
+    conditioned_area_target_sf: 1450
+    elevation_ft: -9.5
+    below_grade: true
+    daylight_strategy: "Walkout and/or oversized light wells on the garden/downhill side"
+
+  - name: Main
+    role: "Public/entertaining + Office #1"
+    floor_to_floor_ft: 11.0
+    clear_ceiling_ft: 10.0
+    conditioned_area_target_sf: 1750
+    elevation_ft: 0.0
+    below_grade: false
+    daylight_strategy: "Large divided-light windows + French doors to loggia; two-story foyer (entry open to ~20')"
+
+  - name: Upper
+    role: "Sleeping + Office #2 + laundry"
+    floor_to_floor_ft: 10.0
+    clear_ceiling_ft: 9.0
+    conditioned_area_target_sf: 1500
+    elevation_ft: 11.0
+    below_grade: false
+    daylight_strategy: "Two exposures per bedroom; vaulted moments"
