@@ -17,12 +17,10 @@ drift is expected this early). This is the "test suite" for a house.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, field
 from pathlib import Path
 
-from rich.console import Console
-
 from .loader import Project, ProjectLoadError, load_project
+from .report import Finding, ValidationReport
 
 # Area reconciliation: warn when a level's summed room area drifts past this
 # fraction of the level's stated target. Design-intent, so a warning not an error.
@@ -51,53 +49,8 @@ ALLOWED_EXTERNALS = {
 }
 
 
-@dataclass
-class Finding:
-    severity: str  # "error" | "warn" | "ok"
-    check: str
-    message: str
-
-
-@dataclass
-class ValidationReport:
-    project: str
-    findings: list[Finding] = field(default_factory=list)
-
-    def add(self, severity: str, check: str, message: str) -> None:
-        self.findings.append(Finding(severity, check, message))
-
-    @property
-    def errors(self) -> list[Finding]:
-        return [f for f in self.findings if f.severity == "error"]
-
-    @property
-    def warnings(self) -> list[Finding]:
-        return [f for f in self.findings if f.severity == "warn"]
-
-    @property
-    def ok(self) -> bool:
-        return not self.errors
-
-    def print(self, console: Console) -> None:
-        icons = {"ok": "[green]✓[/]", "warn": "[yellow]![/]", "error": "[red]✗[/]"}
-        console.rule(f"[bold]validate[/] {self.project}")
-        for f in self.findings:
-            console.print(f"{icons.get(f.severity, '?')} [dim]{f.check}[/] — {f.message}")
-        console.print()
-        if self.ok and not self.warnings:
-            console.print(
-                "[bold green]PASS[/] — program-level checks clean "
-                "(schema, counts, area reconciliation)."
-            )
-        elif self.ok:
-            console.print(
-                f"[bold yellow]PASS with {len(self.warnings)} warning(s)[/] — "
-                "program-level checks clean; review drift above."
-            )
-        else:
-            console.print(
-                f"[bold red]FAIL[/] — {len(self.errors)} error(s), {len(self.warnings)} warning(s)."
-            )
+# Pass-note shown by the CLI when the program validator succeeds.
+PROGRAM_PASS_NOTE = "program-level checks clean (schema, counts, area reconciliation)"
 
 
 def _check_levels(report: ValidationReport, proj: Project) -> None:
@@ -198,7 +151,7 @@ def _check_names(report: ValidationReport, proj: Project) -> None:
 
 def validate_project(path: Path) -> ValidationReport:
     """Load + schema-validate + conformance-check the project at `path`."""
-    report = ValidationReport(project=path.name)
+    report = ValidationReport(subject=path.name)
     try:
         proj = load_project(path)
     except ProjectLoadError as exc:

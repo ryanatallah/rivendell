@@ -61,11 +61,11 @@ def validate(
     program-level conformance checks (area reconciliation, bedroom/bath counts,
     canonical-name integrity). Exits non-zero if any error is found.
     """
-    from .validate import validate_project
+    from .validate import PROGRAM_PASS_NOTE, validate_project
 
     path = _project_path(project)
     report = validate_project(path)
-    report.print(console)
+    report.print(console, title="validate", pass_note=PROGRAM_PASS_NOTE)
     raise typer.Exit(code=0 if report.ok else 1)
 
 
@@ -104,20 +104,78 @@ def _not_yet(phase: str, what: str) -> None:
     raise typer.Exit(code=2)
 
 
+def _do_plan(project: str, variant: str) -> bool:
+    """Load project + layout, validate geometry, render SVG plans + schedule.
+
+    Always renders (so geometry errors are visible in the SVG) and returns
+    report.ok. Raises ProjectLoadError if a file is missing or schema-invalid.
+    """
+    from .layout import LAYOUT_PASS_NOTE, load_layout, validate_layout
+    from .loader import load_project
+    from .plan2d import render_plans
+    from .schedule import write_schedule
+
+    proj_path = _project_path(project)
+    variant_dir = proj_path / "variants" / variant
+    proj = load_project(proj_path)
+    layout = load_layout(variant_dir)
+
+    report = validate_layout(proj, layout)
+    out_dir = variant_dir / "out"
+    svgs = render_plans(proj, layout, out_dir)
+    csv_path, _md_path = write_schedule(proj, layout, out_dir)
+
+    report.print(console, title="plan", pass_note=LAYOUT_PASS_NOTE)
+    for p in svgs:
+        console.print(f"[green]plan[/]   {p}")
+    console.print(f"[green]sched[/]  {csv_path}")
+    return report.ok
+
+
 @app.command()
 def plan(
-    project: str = typer.Argument("custom-home"), variant: str = typer.Argument("baseline")
+    project: str = typer.Argument("custom-home"),
+    variant: str = typer.Argument("baseline"),
 ) -> None:
-    """(Phase 2) Render 2D floor plans (SVG) + area schedule for a layout variant."""
-    _not_yet("Phase 2", "2D floor-plan + schedule rendering")
+    """Render 2D floor plans (SVG) + area schedule for a layout variant, validating geometry."""
+    from .loader import ProjectLoadError
+
+    try:
+        ok = _do_plan(project, variant)
+    except ProjectLoadError as exc:
+        console.print(f"[red]error:[/] {exc}")
+        raise typer.Exit(code=1) from None
+    raise typer.Exit(code=0 if ok else 1)
 
 
 @app.command()
 def watch(
-    project: str = typer.Argument("custom-home"), variant: str = typer.Argument("baseline")
+    project: str = typer.Argument("custom-home"),
+    variant: str = typer.Argument("baseline"),
 ) -> None:
-    """(Phase 2) Re-render plans on every layout.yaml save (hot reload)."""
-    _not_yet("Phase 2", "file-watch hot reload")
+    """Re-render plans on every layout.yaml save (hot reload)."""
+    from watchfiles import watch as watch_files
+
+    from .loader import ProjectLoadError
+
+    variant_dir = _project_path(project) / "variants" / variant
+    layout_file = variant_dir / "layout.yaml"
+
+    def rebuild() -> None:
+        try:
+            _do_plan(project, variant)
+        except ProjectLoadError as exc:
+            console.print(f"[red]error:[/] {exc}")
+
+    console.print(f"[bold]watching[/] {layout_file} — Ctrl-C to stop")
+    rebuild()
+    # Filter to layout.yaml only so our own writes into out/ don't retrigger.
+    try:
+        for _ in watch_files(variant_dir, watch_filter=lambda _c, p: p.endswith("layout.yaml")):
+            console.print("[dim]— change detected, rebuilding —[/]")
+            rebuild()
+    except KeyboardInterrupt:
+        console.print("stopped.")
 
 
 @app.command()

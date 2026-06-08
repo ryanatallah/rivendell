@@ -1,0 +1,28 @@
+level,room,type,bath_kind,daylight,priority,target_sf,placed_sf,delta_sf
+Basement,Basement full bath,bath,full,optional,M,70.0,70.0,0.0
+Basement,Basement storage / circulation / stairs / elevator,circulation,,none,M,250.0,296.0,46.0
+Basement,Gym / workout,other,,high,M,320.0,320.0,0.0
+Basement,Mechanical room,mechanical,,none,M,280.0,280.0,0.0
+Basement,Media room / home theater,living,,low,M,350.0,352.0,2.0
+Basement,Safe room / shelter suite,shelter,,none,M,180.0,182.0,2.0
+Main,Breakfast nook,dining,,high,M,90.0,90.0,0.0
+Main,Dining area,dining,,high,M,200.0,180.0,-20.0
+Main,Foyer / two-story entry,circulation,,high,M,120.0,120.0,0.0
+Main,Great room / living,living,,high,M,420.0,420.0,0.0
+Main,Kitchen,kitchen,,high,M,260.0,260.0,0.0
+Main,Main circulation / stairs / elevator,circulation,,none,M,325.0,344.0,19.0
+Main,Mudroom / drop zone,utility,,optional,M,90.0,90.0,0.0
+Main,Office #1,office,,high,M,150.0,150.0,0.0
+Main,Powder room,bath,half,optional,M,25.0,25.0,0.0
+Main,Walk-in pantry,storage,,optional,M,70.0,70.0,0.0
+Upper,Bedroom 2,sleeping,,high,M,180.0,180.0,0.0
+Upper,Bedroom 2 ensuite,bath,full,optional,M,60.0,60.0,0.0
+Upper,Bedroom 3,sleeping,,high,M,170.0,170.0,0.0
+Upper,Bedroom 4 / flex,sleeping,,high,M,160.0,160.0,0.0
+Upper,Jack-and-jill bath,bath,full,optional,M,90.0,90.0,0.0
+Upper,Laundry room,utility,,optional,M,80.0,80.0,0.0
+Upper,Office #2,office,,high,M,130.0,130.0,0.0
+Upper,Primary bedroom,sleeping,,high,M,300.0,300.0,0.0
+Upper,Primary ensuite,bath,full,high,M,140.0,140.0,0.0
+Upper,Primary walk-in closet,storage,,optional,M,120.0,120.0,0.0
+Upper,Upper linen / circulation / stairs / elevator,circulation,,none,M,250.0,250.0,0.0
